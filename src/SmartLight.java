@@ -48,4 +48,12 @@ class SmartLight implements ISmartDevice {
         }
     }
 
+    @Override
+    public String toString() {
+        return "Smartlight "+ nazev+", ";
+    }
+
+    public String getNazev() {
+        return nazev;
+    }
 }

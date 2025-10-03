@@ -51,7 +51,14 @@ public class DomaciAsistent {
      * Odebere chytré zařízení ze seznamu spravovaných zařízení.
      */
     public void odeberZarizeni() {
-
+        int y = 1;
+        for (ISmartDevice z : zarizeni) {
+            System.out.print(y++ +": ");
+            System.out.println(z);
+        }
+        System.out.println("Jake zarizeni chceste odstranit?");
+        int x = scanner.nextInt();
+        zarizeni.remove(x-1);
     }
 
     /**
@@ -77,6 +84,11 @@ public class DomaciAsistent {
      * Vypne všechna spravovaná chytrá zařízení.
      */
     public void vypniVse() {
+        for (ISmartDevice z : zarizeni) {
+            z.vypni();
+        }
+
+
     }
 
     /**
@@ -95,6 +107,10 @@ public class DomaciAsistent {
      * Pokud termostat s daným názvem není nalezen, zobrazí chybovou zprávu.
      */
     public void ovladaniTermostatu() {
+       for (ISmartDevice z : zarizeni) {
+           System.out.println(z);
+       }
+
         System.out.println("Zadejte název termostatu, který chcete ovládat:");
         String nazev = scanner.nextLine();
         for (ISmartDevice z : zarizeni) {
@@ -109,5 +125,32 @@ public class DomaciAsistent {
         System.out.println("Termostat s názvem " + nazev + " nebyl nalezen.");
     }
 
+    public void vypis(){
+        for (ISmartDevice z : zarizeni) {
+            System.out.println(z+z.stav());
+        }
+    }
+    public void vypisZapnutaZarizeni(){
+        System.out.println("Zapnuta zarizeni");
+        for (ISmartDevice z : zarizeni) {
+            if (z.stav().equals("zapnuto")) {
+                System.out.println(z);
+            }
+        }
+        System.out.println("Zapnute sluzby");
+        for (IStreamingService s : sluzby) {
+            if (s.prehrava()==true){
+                System.out.println(s);
+            }
+        }
+    }
+    public void zmenaNazevZarizeni() {
+        System.out.println("Ktery chces zmenit?");
+        int y = 1;
+        for (ISmartDevice z : zarizeni) {
+            System.out.print(y++ +": ");
+            System.out.println(z);
+        }
+    }
 }
 

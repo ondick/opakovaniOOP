@@ -62,4 +62,12 @@ class SmartThermostat implements ISmartDevice {
         System.out.println("Teplota nastavena na " + teplota + "°C.");
     }
 
+    @Override
+    public String toString() {
+        return "SmartThermostat " +nazev+ ", teplota=" + teplota+", ";
+    }
+
+    public String getNazev() {
+        return nazev;
+    }
 }
